@@ -4,9 +4,33 @@
 #include "Utilites.h"
 class UI
 {
+private:
+	static unsigned int score;
 public:
-	static void OutPut()
+	static void ShowScore()
 	{
+		std::cout << std::endl
+			<< "Score: " << score << std::endl;
+	}
+	static void AddScore(int deletedRows)
+	{
+		switch (deletedRows)
+		{
+		case 1:
+			score += 40;
+			break;
+		case 2:
+			score += 100;
+			break;
+		case 3:
+			score += 300;
+			break;
+		case 4:
+			score += 1200;
+			break;
+		default:
+			break;
+		}
 
 	}
 	static Key InPut()
@@ -29,4 +53,3 @@ public:
 		}
 	}
 };
-

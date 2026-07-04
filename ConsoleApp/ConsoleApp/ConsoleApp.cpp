@@ -1,6 +1,7 @@
 ﻿#include <iostream>
 #include "GameManager.h"
 
+unsigned int UI::score = 0;
 
 int main()
 {

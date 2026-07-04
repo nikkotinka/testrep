@@ -79,6 +79,7 @@ public :
 		{
 			system("cls");
 			Show(nowBlockStartI, nowBlockStartJ);
+			UI::ShowScore();
 			Key ink = UI::InPut();
 			//std::cout << ink << std::endl;
 			switch (ink)
@@ -190,6 +191,7 @@ public :
 	}
 	void DeleteLastRow()
 	{
+		int countDeleteRow = 0;
 		for (int i = higth - 1; i >= 0; i--)
 		{
 			bool allOne = true;
@@ -203,6 +205,7 @@ public :
 			}
 			if (allOne)
 			{
+				countDeleteRow++;
 				for (int k = i; k >= 1; k--)
 				{
 					for (int j = 0; j < weidth; j++)
@@ -218,6 +221,7 @@ public :
 				i++;
 			}
 		}
+		UI::AddScore(countDeleteRow);
 	}
 };	
 

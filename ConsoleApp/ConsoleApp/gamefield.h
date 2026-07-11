@@ -8,27 +8,26 @@ class GameField
 {
 private:
 	std::vector <std::vector <int>> field;
-	const int higth = 20;
-	const int weidth = 15;
+	std::pair <const int, const int> sizeField = { 20, 15 };
 
 	Blocks block;
 public :
-	void Show(int nowBlockStartI, int nowBlockStartJ)
+	void Show(std::pair <int, int> nowBlockPozition)
 	{
 		int i = 0;
 		int iBlock = 0;
-		for (i; i < higth; ++i)
+		for (i; i < sizeField.first; ++i)
 		{
 			int j = 0;
 			int jBlock = 0;
-			if (i >= nowBlockStartI && i < nowBlockStartI + block.GetHigthNowBlock())
+			if (i >= nowBlockPozition.first && i < nowBlockPozition.first + block.GetHigthNowBlock())
 			{
 				
-					for (j; j < nowBlockStartJ; ++j)
+					for (j; j < nowBlockPozition.second; ++j)
 					{
 						std::cout << field[i][j];
 					}
-					for (j; j < nowBlockStartJ + block.GetWeidthNowBlock(); ++j,++jBlock)
+					for (j; j < nowBlockPozition.second + block.GetWeidthNowBlock(); ++j,++jBlock)
 					{
 						if (block.nowBlock[iBlock][jBlock] == 1)
 						{
@@ -39,7 +38,7 @@ public :
 							std::cout << field[i][j];
 						}
 					}
-					for (j; j < weidth; ++j)
+					for (j; j < sizeField.second; ++j)
 					{
 						std::cout << field[i][j];
 					}
@@ -49,7 +48,7 @@ public :
 			}
 			else
 			{
-				for (j; j < weidth; ++j)
+				for (j; j < sizeField.second; ++j)
 				{
 					std::cout << field[i][j];
 				}
@@ -61,10 +60,10 @@ public :
 	}
 	GameField()
 	{
-		for(int i = 0; i < higth; ++i)
+		for(int i = 0; i < sizeField.first; ++i)
 		{
 			field.push_back(std::vector <int>());
-			for (int j = 0; j < weidth; ++j)
+			for (int j = 0; j < sizeField.second; ++j)
 			{
 				field[i].push_back(0);
 			}
@@ -73,12 +72,11 @@ public :
 	void FallingBlock()
 	{
 		block.ChoiseNowBlock();
-		int nowBlockStartI = 0;
-		int nowBlockStartJ = 4;
+		std::pair <int, int> nowBlockPozition = { 0, 6 };
 		do
 		{
 			system("cls");
-			Show(nowBlockStartI, nowBlockStartJ);
+			Show(nowBlockPozition);
 			UI::ShowScore();
 			Key ink = UI::InPut();
 			//std::cout << ink << std::endl;
@@ -86,48 +84,48 @@ public :
 			{
 			case turn:
 			{
-				TryTurn(nowBlockStartI, nowBlockStartJ);
+				TryTurn(nowBlockPozition);
 				break;
 			}
 			case down:
 			{
-				nowBlockStartI++;
+				nowBlockPozition.first++;
 				break;
 			}
 			case left:
 			{
-				TryGoLeft(nowBlockStartI, nowBlockStartJ);
+				TryGoLeft(nowBlockPozition);
 				break;
 			}
 			case right:
 			{
-				TryGoRight(nowBlockStartI, nowBlockStartJ);
+				TryGoRight(nowBlockPozition);
 				break;
 			}
 			default:
 				break;
 			}
-		} while (Validate(nowBlockStartI + 1,nowBlockStartJ, block.nowBlock ));
-		SaveField(nowBlockStartI, nowBlockStartJ);
+		} while (Validate(nowBlockPozition.first + 1, nowBlockPozition.second, block.nowBlock ));
+		SaveField(nowBlockPozition);
 	}
-	void TryGoRight(int& nowBlockStartI, int& nowBlockStartJ)
+	void TryGoRight(std::pair <int, int>& nowBlockPozition)
 	{
-		if (Validate(nowBlockStartI, nowBlockStartJ + 1, block.nowBlock))
+		if (Validate(nowBlockPozition.first, nowBlockPozition.second + 1, block.nowBlock))
 		{
-			nowBlockStartJ += 1;
+			nowBlockPozition.second += 1;
 		}
 	}
-	void TryGoLeft(int& nowBlockStartI, int& nowBlockStartJ)
+	void TryGoLeft(std::pair <int, int>& nowBlockPozition)
 	{
-		if (Validate(nowBlockStartI, nowBlockStartJ - 1, block.nowBlock))
+		if (Validate(nowBlockPozition.first, nowBlockPozition.second - 1, block.nowBlock))
 		{
-			nowBlockStartJ -= 1;
+			nowBlockPozition.second -= 1;
 		}
 	}
-	void TryTurn(int nowBlockStartI, int nowBlockStartJ)
+	void TryTurn(std::pair <int, int>& nowBlockPozition)
 	{
 		auto res = block.TurnBlock();
-		if (Validate(nowBlockStartI, nowBlockStartJ, res))
+		if (Validate(nowBlockPozition.first, nowBlockPozition.second, res))
 		{
 			block.nowBlock.clear();
 			block.nowBlock = res;
@@ -135,9 +133,9 @@ public :
 	}
 	bool Validate(int nowBlockStartI, int nowBlockStartJ, std::vector <std::vector<int>> thatBlock)
 	{
-		if (nowBlockStartI + thatBlock.size() > higth)
+		if (nowBlockStartI + thatBlock.size() > sizeField.first)
 			return false;
-		if (nowBlockStartJ + thatBlock[0].size() > weidth)
+		if (nowBlockStartJ + thatBlock[0].size() > sizeField.second)
 			return false;
 		if (nowBlockStartJ < 0)
 			return false;
@@ -155,7 +153,7 @@ public :
 		}
 		return true;
 	}
-	void SaveField(int nowBlockStartI, int nowBlockStartJ)
+	void SaveField(std::pair <int, int>& nowBlockPozition)
 	{
 		for (int i = 0; i < block.GetHigthNowBlock(); ++i)
 		{
@@ -163,7 +161,7 @@ public :
 			{
 				if (block.nowBlock[i][j] == 1)
 				{
-					field[nowBlockStartI + i][nowBlockStartJ + j] = block.nowBlock[i][j];
+					field[nowBlockPozition.first + i][nowBlockPozition.second + j] = block.nowBlock[i][j];
 				}
 			}
 		}
@@ -171,10 +169,10 @@ public :
 	void DeleteLastRow()
 	{
 		int countDeleteRow = 0;
-		for (int i = higth - 1; i >= 0; i--)
+		for (int i = sizeField.first - 1; i >= 0; i--)
 		{
 			bool allOne = true;
-			for (int j = 0; j < weidth; j++)
+			for (int j = 0; j < sizeField.second; j++)
 			{
 				if (field[i][j] == 0)
 				{
@@ -187,13 +185,13 @@ public :
 				countDeleteRow++;
 				for (int k = i; k >= 1; k--)
 				{
-					for (int j = 0; j < weidth; j++)
+					for (int j = 0; j < sizeField.second; j++)
 					{
 						field[k][j] = field[k - 1][j];
 					}
 
 				}
-				for (int j = 0; j < weidth; j++)
+				for (int j = 0; j < sizeField.second; j++)
 				{
 					field[0][j] = 0;
 				}

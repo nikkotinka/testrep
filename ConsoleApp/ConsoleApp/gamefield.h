@@ -107,7 +107,7 @@ public :
 			default:
 				break;
 			}
-		} while (IsNowFalling(nowBlockStartI, nowBlockStartJ));
+		} while (Validate(nowBlockStartI + 1,nowBlockStartJ, block.nowBlock ));
 		SaveField(nowBlockStartI, nowBlockStartJ);
 	}
 	void TryGoRight(int& nowBlockStartI, int& nowBlockStartJ)
@@ -123,35 +123,6 @@ public :
 		{
 			nowBlockStartJ -= 1;
 		}
-	}
-	bool IsNowFalling(int nowBlockStartI, int nowBlockStartJ)
-	{
-		if ((nowBlockStartI + block.GetHigthNowBlock()) == higth)
-			return false;
-		for (int j = 0; j < block.GetWeidthNowBlock(); ++j)
-		{
-			int i = 0;
-			bool findFirstOne = false;
-			for (i; i < block.GetHigthNowBlock(); ++i)
-			{
-				if (block.nowBlock[i][j] == 1)
-				{
-					findFirstOne = true;
-				}
-				if (block.nowBlock[i][j] == 0 && findFirstOne)
-				{
-					break;
-				}
-			}
-
-			if (field[nowBlockStartI + i][nowBlockStartJ + j] == 1)
-			{
-				return false;
-			}
-
-		}
-
-		return true;
 	}
 	void TryTurn(int nowBlockStartI, int nowBlockStartJ)
 	{

@@ -1,5 +1,6 @@
 #pragma once
 #include <vector>
+#include <utility>
 #include <iostream>
 #include <random>
 class Blocks
@@ -9,31 +10,27 @@ private:
 	std::vector <std::vector <int>> stick;
 	std::vector <std::vector <int>> corner;
 	std::vector <std::vector <int>> snake;
-	const int higthSquare = 2;
-	const int weidthSquare = 2;
-	const int higthStick = 4;
-	const int weidthStick = 1;
+	std::pair <const int, const int> sizeSquare = {2, 2};
+	std::pair <const int, const int> sizeStick= {4, 1};
 	const int higthCorner = 3;
-	const int weidthCorner = 2;
 	const int higthSnake = 2;
-	const int weidthSnake = 3;
 public:
 	std::vector <std::vector< int >> nowBlock;
 	Blocks()
 	{
-		for (int i = 0; i < higthSquare; ++i)
+		for (int i = 0; i < sizeSquare.first; ++i)
 		{
 			square.push_back(std::vector <int>());
-			for (int j = 0; j < weidthSquare; ++j)
+			for (int j = 0; j < sizeSquare.second; ++j)
 			{
 				square[i].push_back(1);
 			}
 		}
 
-		for (int i = 0; i < higthStick; ++i)
+		for (int i = 0; i < sizeStick.first; ++i)
 		{
 			stick.push_back(std::vector <int>());
-			for (int j = 0; j < weidthStick; ++j)
+			for (int j = 0; j < sizeStick.second; ++j)
 			{
 				stick[i].push_back(1);
 			}
@@ -110,18 +107,18 @@ public:
 	}
 	std::vector <std::vector <int>> TurnBlock()
 	{
-		int tempHigthNowBlock = GetWeidthNowBlock();
-		int tempWeidthNowBlock = GetHigthNowBlock();
+		std::pair <int, int> tempSizeNowBlock = { GetWeidthNowBlock(), GetHigthNowBlock() };
 
 		std::vector <std::vector <int>> result;
-		int iBlock = 0;
-		for (int i = 0; i < tempHigthNowBlock; ++i, iBlock++)
+		int jBlock = 0;
+
+		for (int i = 0; i < tempSizeNowBlock.first; ++i, jBlock++)
 		{
-			int jBlock = 0;
+			int iBlock = GetHigthNowBlock() - 1;
 			result.push_back(std::vector <int>());
-			for (int j = 0; j < tempWeidthNowBlock; j++, jBlock++)
+			for (int j = 0; j < tempSizeNowBlock.second; j++, iBlock--)
 			{
-				result[i].push_back(nowBlock[jBlock][iBlock]);
+				result[i].push_back(nowBlock[iBlock][jBlock]);
 			}
 		}
 

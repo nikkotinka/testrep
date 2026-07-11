@@ -151,5 +151,24 @@ public:
 			return;
 		}
 	}
+	std::vector <std::vector <int>> TurnBlock()
+	{
+		int tempHigthNowBlock = weidthNowBlock;
+		int tempWeidthNowBlock = higthNowBlock;
+
+		std::vector <std::vector <int>> result;
+		int iBlock = 0;
+		for (int i = 0; i < tempHigthNowBlock; ++i, iBlock++)
+		{
+			int jBlock = 0;
+			result.push_back(std::vector <int>());
+			for (int j = 0; j < tempWeidthNowBlock; j++, jBlock++)
+			{
+				result[i].push_back(nowBlock[jBlock][iBlock]);
+			}
+		}
+
+		return result;
+	}
 };
 

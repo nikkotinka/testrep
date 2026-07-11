@@ -47,6 +47,8 @@ public:
 			return down;
 		case 'd':
 			return right;
+		case 'q':
+			return turn;
 		default:
 			return err;
 

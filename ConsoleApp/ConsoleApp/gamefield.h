@@ -84,8 +84,9 @@ public :
 			//std::cout << ink << std::endl;
 			switch (ink)
 			{
-			case up:
+			case turn:
 			{
+				TryTurn(nowBlockStartI, nowBlockStartJ);
 				break;
 			}
 			case down:
@@ -169,6 +170,36 @@ public :
 			for (int j = 0; j < block.weidthNowBlock; j++)
 			{
 				if (block.nowBlock[i][j] == 1 && field[nowBlockStartI + i][nowBlockStartJ + j + 1] == 1)
+				{
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+	void TryTurn(int nowBlockStartI, int nowBlockStartJ)
+	{
+		auto res = block.TurnBlock();
+		if (Validate(nowBlockStartI, nowBlockStartJ, res))
+		{
+			block.nowBlock.clear();
+			block.nowBlock = res;
+			block.higthNowBlock = res.size();
+			block.weidthNowBlock = res[0].size();
+
+		}
+	}
+	bool Validate(int nowBlockStartI, int nowBlockStartJ, std::vector <std::vector<int>> thatBlock)
+	{
+		if (nowBlockStartI + thatBlock.size() >= higth)
+			return false;
+		if (nowBlockStartJ + thatBlock[0].size() >= weidth)
+			return false;
+		for (int i = 0; i < thatBlock.size(); ++i)
+		{
+			for (int j = 0; j < thatBlock[0].size(); j++)
+			{
+				if (thatBlock[i][j] == 1 && field[nowBlockStartI + i][nowBlockStartJ + j] == 1)
 				{
 					return false;
 				}

@@ -19,8 +19,6 @@ private:
 	const int weidthSnake = 3;
 public:
 	std::vector <std::vector< int >> nowBlock;
-	int higthNowBlock;
-	int weidthNowBlock;
 	Blocks()
 	{
 		for (int i = 0; i < higthSquare; ++i)
@@ -74,45 +72,6 @@ public:
 		}
 		
 	}
-	void Show()
-	{
-		for (int i = 0; i < higthSquare; ++i)
-		{
-			for (int j = 0; j < weidthSquare; ++j)
-			{
-				std::cout << square[i][j];
-			}
-			std::cout << std::endl;
-		}
-		std::cout << std::endl;
-		for (int i = 0; i < higthStick; ++i)
-		{
-			for (int j = 0; j < weidthStick; ++j)
-			{
-				std::cout << stick[i][j];
-			}
-			std::cout << std::endl;
-		}
-		std::cout << std::endl;
-		for (int i = 0; i < higthCorner; ++i)
-		{
-			for (int j = 0; j < weidthCorner; ++j)
-			{
-				std::cout << corner[i][j];
-			}
-			std::cout << std::endl;
-		}
-		std::cout << std::endl;
-		for (int i = 0; i < higthSnake; ++i)
-		{
-			for (int j = 0; j < weidthSnake; ++j)
-			{
-				std::cout << snake[i][j];
-			}
-			std::cout << std::endl;
-		}
-		std::cout << std::endl;
-	}
 	void ChoiseNowBlock()
 	{
 		std::random_device rd;
@@ -125,36 +84,34 @@ public:
 		switch (choisBlock)
 		{
 		case 1:
-			higthNowBlock = higthSquare;
-			weidthNowBlock = weidthSquare;
 			nowBlock = square;
 			return;
 		case 2:
-			higthNowBlock = higthStick;
-			weidthNowBlock = weidthStick;
 			nowBlock = stick;
 			return;
 		case 3:
-			higthNowBlock = higthCorner;
-			weidthNowBlock = weidthCorner;
 			nowBlock = corner;
 			return;
 		case 4:
-			higthNowBlock = higthSnake;
-			weidthNowBlock = weidthSnake;
 			nowBlock = snake;
 			return;
 		default:
-			higthNowBlock = higthSquare;
-			weidthNowBlock = weidthSquare;
 			nowBlock = square;
 			return;
 		}
 	}
+	int GetHigthNowBlock()
+	{
+		return nowBlock.size();
+	}
+	int GetWeidthNowBlock()
+	{
+		return nowBlock[0].size();
+	}
 	std::vector <std::vector <int>> TurnBlock()
 	{
-		int tempHigthNowBlock = weidthNowBlock;
-		int tempWeidthNowBlock = higthNowBlock;
+		int tempHigthNowBlock = GetWeidthNowBlock();
+		int tempWeidthNowBlock = GetHigthNowBlock();
 
 		std::vector <std::vector <int>> result;
 		int iBlock = 0;

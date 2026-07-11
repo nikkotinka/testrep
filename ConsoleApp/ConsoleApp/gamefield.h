@@ -21,14 +21,14 @@ public :
 		{
 			int j = 0;
 			int jBlock = 0;
-			if (i >= nowBlockStartI && i < nowBlockStartI + block.higthNowBlock)
+			if (i >= nowBlockStartI && i < nowBlockStartI + block.GetHigthNowBlock())
 			{
 				
 					for (j; j < nowBlockStartJ; ++j)
 					{
 						std::cout << field[i][j];
 					}
-					for (j; j < nowBlockStartJ + block.weidthNowBlock; ++j,++jBlock)
+					for (j; j < nowBlockStartJ + block.GetWeidthNowBlock(); ++j,++jBlock)
 					{
 						if (block.nowBlock[iBlock][jBlock] == 1)
 						{
@@ -96,18 +96,12 @@ public :
 			}
 			case left:
 			{
-				if (IsCanMoveLeft(nowBlockStartI, nowBlockStartJ))
-				{
-					nowBlockStartJ--;
-				}
+				TryGoLeft(nowBlockStartI, nowBlockStartJ);
 				break;
 			}
 			case right:
 			{
-				if (IsCanMoveRigth(nowBlockStartI,  nowBlockStartJ))
-				{
-					nowBlockStartJ ++;
-				}
+				TryGoRight(nowBlockStartI, nowBlockStartJ);
 				break;
 			}
 			default:
@@ -116,15 +110,29 @@ public :
 		} while (IsNowFalling(nowBlockStartI, nowBlockStartJ));
 		SaveField(nowBlockStartI, nowBlockStartJ);
 	}
+	void TryGoRight(int& nowBlockStartI, int& nowBlockStartJ)
+	{
+		if (Validate(nowBlockStartI, nowBlockStartJ + 1, block.nowBlock))
+		{
+			nowBlockStartJ += 1;
+		}
+	}
+	void TryGoLeft(int& nowBlockStartI, int& nowBlockStartJ)
+	{
+		if (Validate(nowBlockStartI, nowBlockStartJ - 1, block.nowBlock))
+		{
+			nowBlockStartJ -= 1;
+		}
+	}
 	bool IsNowFalling(int nowBlockStartI, int nowBlockStartJ)
 	{
-		if ((nowBlockStartI + block.higthNowBlock) == higth)
+		if ((nowBlockStartI + block.GetHigthNowBlock()) == higth)
 			return false;
-		for (int j = 0; j < block.weidthNowBlock; ++j)
+		for (int j = 0; j < block.GetWeidthNowBlock(); ++j)
 		{
 			int i = 0;
 			bool findFirstOne = false;
-			for (i; i < block.higthNowBlock; ++i)
+			for (i; i < block.GetHigthNowBlock(); ++i)
 			{
 				if (block.nowBlock[i][j] == 1)
 				{
@@ -145,38 +153,6 @@ public :
 
 		return true;
 	}
-	bool IsCanMoveLeft(int nowBlockStartI, int nowBlockStartJ)
-	{
-		if (nowBlockStartJ == 0)
-			return false;
-		for (int i = 0; i < block.higthNowBlock; ++i)
-		{
-			for (int j = 0; j < block.weidthNowBlock; j++)
-			{
-				if (block.nowBlock[i][j] == 1 && field[nowBlockStartI + i][nowBlockStartJ + j - 1] == 1)
-				{
-					return false;
-				}
-			}
-		}
-		return true;
-	}
-	bool IsCanMoveRigth(int nowBlockStartI, int nowBlockStartJ)
-	{
-		if (nowBlockStartJ + block.weidthNowBlock == weidth)
-			return false;
-		for (int i = 0; i < block.higthNowBlock; ++i)
-		{
-			for (int j = 0; j < block.weidthNowBlock; j++)
-			{
-				if (block.nowBlock[i][j] == 1 && field[nowBlockStartI + i][nowBlockStartJ + j + 1] == 1)
-				{
-					return false;
-				}
-			}
-		}
-		return true;
-	}
 	void TryTurn(int nowBlockStartI, int nowBlockStartJ)
 	{
 		auto res = block.TurnBlock();
@@ -184,16 +160,17 @@ public :
 		{
 			block.nowBlock.clear();
 			block.nowBlock = res;
-			block.higthNowBlock = res.size();
-			block.weidthNowBlock = res[0].size();
-
 		}
 	}
 	bool Validate(int nowBlockStartI, int nowBlockStartJ, std::vector <std::vector<int>> thatBlock)
 	{
-		if (nowBlockStartI + thatBlock.size() >= higth)
+		if (nowBlockStartI + thatBlock.size() > higth)
 			return false;
-		if (nowBlockStartJ + thatBlock[0].size() >= weidth)
+		if (nowBlockStartJ + thatBlock[0].size() > weidth)
+			return false;
+		if (nowBlockStartJ < 0)
+			return false;
+		if (nowBlockStartI < 0)
 			return false;
 		for (int i = 0; i < thatBlock.size(); ++i)
 		{
@@ -209,9 +186,9 @@ public :
 	}
 	void SaveField(int nowBlockStartI, int nowBlockStartJ)
 	{
-		for (int i = 0; i < block.higthNowBlock; ++i)
+		for (int i = 0; i < block.GetHigthNowBlock(); ++i)
 		{
-			for (int j = 0; j < block.weidthNowBlock; ++j)
+			for (int j = 0; j < block.GetWeidthNowBlock(); ++j)
 			{
 				if (block.nowBlock[i][j] == 1)
 				{
